@@ -169,7 +169,7 @@ Music, adopted pets, and custom pet details are stored in this browser only. **S
 
 **WEEK4:**
 
-· 界面与操作流程优化-Huang Yuting：
+· 界面与操作流程优化-Huang Yuting：✅️
 
 全站仅保留英文，精简首页两侧文字和重复入口，放大主体画面；
 
@@ -179,7 +179,7 @@ Music, adopted pets, and custom pet details are stored in this browser only. **S
 
 交付：一版可操作的新版界面，完成主要页面和交互修改。
 
-· 音乐功能修复与声音保存-You Xiu：
+· 音乐功能修复与声音保存-You Xiu：✅️
 
 同步版本，排查替换乐器后无声问题；确认音源可用及授权并且记录；检查音高、节奏、音量、循环和同步；
 
@@ -187,14 +187,14 @@ Music, adopted pets, and custom pet details are stored in this browser only. **S
 
 声音保存问题的修复，或明确的限制及提示需求。
 
-· 场景完善与试玩准备-Wang Yuanyuan：
+· 场景完善与试玩准备-Wang Yuanyuan：✅️
 
 完善公园、海滨、演播厅／舞台背景和缩略图；配合舞台圆形场景按钮检查切换效果；
 
 准备无指导试玩任务和记录表，联系参与者可接入的场景素材+试玩任务、记录表与参与安排，验证ElevenLabs相关接口是否支持需要的参考音频输入。
 
 
-· 角色完善与AI采样可行性验证-Tao Xinyan：
+· 角色完善与AI采样可行性验证-Tao Xinyan：✅️
 
 完善2-3只宠物及待机／演奏状态；以及能否保留宠物声音特征；
 
