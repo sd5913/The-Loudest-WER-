@@ -200,6 +200,35 @@ Music, adopted pets, and custom pet details are stored in this browser only. **S
 
 登记角色素材来源角色素材包+简短可行性结论：实际试了什么、结果如何、建议保留还是移除该功能。
 
+**WEEK5:**
+
+·  Huang Yuting 唱片播放器与界面
+
+制作唱片旋转、猫狗弹出动效，接入作品播放；完善录音试听和裁剪入口。
+
+·  Youxiu 音乐与声音功能
+
+完善乐器替换，音乐试听、裁剪、编曲、保存重开（需要结合之前课上说的那个功能看看是否能成功保存用户的一些信息记录）。
+
+播放同步：https://github.com/sd5913/The-Loudest-WER-/pull/8
+
+视频导出：https://github.com/sd5913/The-Loudest-WER-/pull/11
+
+·  Yuanyuan 真人试玩与问题修复
+
+组织新用户试玩，记录卡点和问题；修复后复测。
+
+评审要求：https://github.com/sd5913/The-Loudest-WER-/issues/5
+
+·  Tao Xinyan 宠物声音与素材管理
+
+补齐仓鼠、海獭音源并修复相关动作；整理全部素材来源、授权及宠物动画，操作流程以及可使用链接放入md显眼位置。
+
+最后一起检查：录音 → 裁剪 → 编曲 → 保存重开 → 唱片播放 → 音乐／视频导出。
+
+
+
+
 
 
 ### 角色素材整理与 AI 声音采样可行性验证 —— Tao Xinyan
