@@ -1,0 +1,12 @@
+.adoption-name { display:flex; align-items:center; gap:12px; justify-content:space-between; }
+.adoption-name h3 { min-width:0; }
+body.pets-page .adoption-copy .adoption-preview {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:44px; height:44px; min-width:44px; padding:0; margin:0;
+  border:1px solid #d29ad9; border-radius:50% !important;
+  background:#493057; color:#fff1d7; box-shadow:none; font-size:18px;
+  cursor:pointer; flex-shrink:0;
+}
+body.pets-page .adoption-copy .adoption-preview:hover,
+body.pets-page .adoption-copy .adoption-preview[aria-pressed="true"] { background:#efa5db; color:#24172e; }
+body.pets-page .adoption-copy .adoption-preview:focus-visible { outline:3px solid #ffe09a; outline-offset:3px; }

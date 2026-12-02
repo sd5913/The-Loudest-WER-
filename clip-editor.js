@@ -44,7 +44,7 @@ function synthBufferFor(p){
 function clipBufferFor(p){
  if(p.source==='instrument')return null;
  if(p.tone==='custom')return customBuffers.get(p.id);
- if(p.tone==='sample')return sampleBuffers.get(p.id);
+ if(p.tone==='sample')return sampleBuffers.get(p.id)||synthBufferFor(p);
  if(p.tone==='meow')return singingBuffer;
  return synthBufferFor(p);
 }

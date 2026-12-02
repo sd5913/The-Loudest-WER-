@@ -1,0 +1,41 @@
+.studio-page .stage-pet .pet-motion{display:block;width:100%;height:auto;image-rendering:pixelated;pointer-events:none}
+.studio-page .stage-pet [hidden]{display:none!important}
+.studio-page .stage-pet.selected .pet-motion{filter:drop-shadow(0 0 2px #fff0bc) drop-shadow(0 0 6px #f6a3db) drop-shadow(0 0 12px #c367ed)}
+
+.studio-page .pet-mood-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #21152f;
+  border-top: 1px solid #785688;
+}
+.studio-page .pet-mood-picker[hidden] { display: none; }
+.pet-mood-picker .mood-heading {
+  flex: 1 1 100%;
+  font-size: 12px;
+  color: #e8c5ed;
+}
+.studio-page .pet-mood-picker button {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 36px;
+  min-width: 0;
+  padding: 2px 6px;
+  font-size: 12px;
+  color: #f6e9f8;
+  background: #3c2850;
+  border: 1px solid #6b4c80;
+  border-radius: 9px !important;
+  box-shadow: none;
+}
+.pet-mood-picker canvas { width: 32px; height: 32px; image-rendering: pixelated; }
+.studio-page .pet-mood-picker button[aria-pressed=true] {
+  border-color: #ffd38d;
+  background: #714284;
+}
+@media(prefers-reduced-motion:reduce){.pet-motion{animation:none!important}}

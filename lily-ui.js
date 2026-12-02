@@ -15,11 +15,34 @@
  }
  const mixer=document.querySelector('#petMixer'),tools=document.querySelector('.creative-tools');
  if(mixer&&tools){document.querySelector('.left-column').append(tools);}
- const photo=document.querySelector('.file-drop'),photoInput=document.querySelector('#petPhoto');
- if(photo&&photoInput){
-  photo.addEventListener('dragover',e=>{e.preventDefault();photo.classList.add('drag-over')});
-  photo.addEventListener('dragleave',()=>photo.classList.remove('drag-over'));
-  photo.addEventListener('drop',e=>{e.preventDefault();photo.classList.remove('drag-over');const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/')){const t=new DataTransfer();t.items.add(f);photoInput.files=t.files;photoInput.dispatchEvent(new Event('change',{bubbles:true}));}});
+ const photoInput = document.querySelector('#petPhoto');
+ const photo = photoInput?.closest('.file-drop');
+ if (photo) {
+  const status = photo.querySelector('#petPhotoDropStatus');
+  photoInput.addEventListener('change', () => { if (status) status.textContent = ''; });
+  photo.addEventListener('dragover', event => {
+   if (!event.dataTransfer.types.includes('Files')) return;
+   event.preventDefault();
+   event.dataTransfer.dropEffect = 'copy';
+   photo.classList.add('drag-over');
+  });
+  photo.addEventListener('dragleave', event => {
+   if (!photo.contains(event.relatedTarget)) photo.classList.remove('drag-over');
+  });
+  photo.addEventListener('drop', event => {
+   event.preventDefault();
+   photo.classList.remove('drag-over');
+   const file = event.dataTransfer.files[0];
+   if (!file) return;
+   if (!file.type.startsWith('image/') && !(!file.type && /\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(file.name))) {
+    if (status) status.textContent = 'Please drop an image file.';
+    return;
+   }
+   const transfer = new DataTransfer();
+   transfer.items.add(file);
+   photoInput.files = transfer.files;
+   photoInput.dispatchEvent(new Event('change', { bubbles: true }));
+  });
  }
  // Remove empty translation remnants in UI labels, while preserving user data.
  function tidy(root){for(const el of root.querySelectorAll('button,small,label,option,[role=status],.titlebar,.range-labels,.stage-caption,.rail-heading,.song-actions,#timeLabel,#roomStatus,#petRole')){

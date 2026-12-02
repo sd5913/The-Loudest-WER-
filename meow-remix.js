@@ -103,6 +103,14 @@ function makeMeowArrangement(buffer, style, sections) {
 const meowRemixStatus = $('#meowRemixStatus');
 const playMeowRemix = $('#playMeowRemix');
 let lastMeowStyle = null;
+let remixPetId = null;
+const exportMeowRemix = document.createElement('button');
+exportMeowRemix.id = 'exportMeowRemix';
+exportMeowRemix.type = 'button';
+exportMeowRemix.className = 'soft';
+exportMeowRemix.textContent = 'Download this remix WAV';
+exportMeowRemix.hidden = true;
+playMeowRemix.after(exportMeowRemix);
 
 playMeowRemix.addEventListener('click', () => $('#play').click());
 
@@ -112,6 +120,7 @@ generateMeowRemix.addEventListener('click', () => {
  const buffer = pet && customBuffers.get(pet.id);
  if (!buffer) {
   playMeowRemix.hidden = true;
+  exportMeowRemix.hidden = true;
   meowRemixStatus.textContent = 'Upload or record a short call for this pet first.';
   return;
  }
@@ -141,7 +150,9 @@ generateMeowRemix.addEventListener('click', () => {
  render();
  scheduleDraftSave();
  meowRemixStatus.textContent = `Song ready! ${pet.name} sings an eight-bar ${style.name} remix.`;
+ remixPetId = pet.id;
  playMeowRemix.hidden = false;
+ exportMeowRemix.hidden = false;
  generateMeowRemix.textContent = 'Generate another remix';
  notify('Meow song generated successfully');
 });
@@ -149,4 +160,32 @@ generateMeowRemix.addEventListener('click', () => {
 $('#meowBacking').addEventListener('change', event => {
  chordEnabled = event.target.checked;
  scheduleDraftSave();
+});
+
+exportMeowRemix.addEventListener('click', async () => {
+ const pet = pets.find(item => item.id === remixPetId);
+ if (!pet || !customBuffers.has(pet.id)) {
+  meowRemixStatus.textContent = 'The generated remix is unavailable. Generate it again.';
+  return;
+ }
+ exportMeowRemix.disabled = true;
+ exportMeowRemix.textContent = 'Preparing remix WAV…';
+ try {
+  const buffer = await renderExportAudio({soloPetId:pet.id,includeBacking:chordEnabled});
+  const blob = wavBlob(buffer);
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = (pet.name || 'Pet').replace(/[\\/:*?"<>|]/g, '').slice(0, 50) + ' remix.wav';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  meowRemixStatus.textContent = 'Remix WAV downloaded.';
+ } catch (error) {
+  meowRemixStatus.textContent = error.message || 'Could not export this remix.';
+ } finally {
+  exportMeowRemix.disabled = false;
+  exportMeowRemix.textContent = 'Download this remix WAV';
+ }
 });

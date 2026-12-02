@@ -15,27 +15,15 @@
   ];
   // Additional bundled pixel pets. Original starter IDs remain unchanged for old songs.
   const defaultPets = [
-    {id:'hamster',name:'Hamster',kind:'Hamster',role:'A tiny bright pulse',asset:'hamster',color:'#c99467',light:'#f4d1a7',dark:'#815a4d',wave:'triangle',base:659.25,emoji:'✿'},
-    {id:'sea-otter',name:'Sea Otter',kind:'Otter',role:'A gentle rolling note',asset:'sea-otter',color:'#aa8068',light:'#e8bd9d',dark:'#634b53',wave:'sine',base:392,emoji:'≈'}
+    {id:'hamster',name:'Hamster',kind:'Hamster',role:'A tiny bright pulse',asset:'hamster',sampleFile:'hamster-voice.MP3',color:'#c99467',light:'#f4d1a7',dark:'#815a4d',wave:'triangle',base:659.25,emoji:'✿'},
+    {id:'sea-otter',name:'Sea Otter',kind:'Otter',role:'A gentle rolling note',asset:'sea-otter',sampleFile:'seaotter-voice.MP3',color:'#aa8068',light:'#e8bd9d',dark:'#634b53',wave:'sine',base:392,emoji:'≈'}
 
   ];
-  // A first-listen trio. Each pet has its own editable track and sound source.
-  const christmasNotes = Object.fromEntries(
-    [[0,5],[1,5],[2,5],[4,5],[5,5],[6,5],[8,5],[9,3],[10,7],[11,6],[12,5],
-     [16,5],[17,5],[18,5],[20,5],[21,5],[22,5],[24,5],[25,3],[26,7],[27,6],[28,5]]
-  );
-  const christmasSteps = Object.keys(christmasNotes).map(Number);
-  const demoSong = {
-    id: 'song-1793940787462', demoVersion: 3, name: 'Jingle Bells · Pet Choir', description: 'Gray Cat meows “mi mi mi, mi mi mi, mi sol do re mi” while Dachshund and Samoyed join with their own calls.', savedAt: '2026-11-20T00:00:00.000Z',
-    tempo: 128, version: 3, template: -1, scene: 'cozy', selected: 'cat',
-    meter: '4/4', musicKey: 'C', songLength: 2, chordEnabled: false,
-    chordPattern: ['C', 'G', 'Am', 'F', 'C', 'G', 'Am', 'F'],
-    pets: [
-      { id: 'cat', name: 'Gray Cat', volume: 70, pitch: 0, tone: 'sample', strength: 78, echo: 8, repeat: 'loop', muted: false, steps: christmasSteps, notes: christmasNotes, source: 'voice', instrument: 'piano' },
-      { id: 'ghost-cat', name: 'Dachshund', volume: 48, pitch: -12, tone: 'sample', strength: 70, echo: 5, repeat: 'loop', muted: false, steps: christmasSteps, notes: christmasNotes, source: 'voice', instrument: 'piano' },
-      { id: 'bat-cat', name: 'Samoyed', volume: 44, pitch: 12, tone: 'sample', strength: 70, echo: 10, repeat: 'loop', muted: false, steps: christmasSteps, notes: christmasNotes, source: 'voice', instrument: 'piano' }
-    ]
-  };
+  const examples = [1, 2, 3].map(number => ({
+    id: 'example-' + number,
+    name: 'WER Pet Song ' + String(number).padStart(2, '0'),
+    recording: 'assets/examples/wer-pet-song-' + number + '.wav'
+  }));
   window.WERStore = {
     starters,
     defaultPets,
@@ -67,21 +55,13 @@
     },
     getOwned: () => [...new Set(read('owned', []).map(id => ({'gray-cat':'cat',dachshund:'ghost-cat',samoyed:'bat-cat'})[id] || id))],
     adopt(id) { const owned = this.getOwned(); if (!owned.includes(id)) owned.push(id); return write('owned', owned); },
+    examples,
     getSongs() {
-      if (localStorage.getItem('loudestwer.songs') === null) {
-        write('songs', [demoSong]);
-        return [demoSong];
-      }
-      const songs = read('songs', []);
-      const oldDemo = songs.find(song => song.id === demoSong.id &&
-        (song.demoVersion === 2 || (!song.demoVersion && (!song.name || /虫飞|虫儿飞/.test(song.name) || song.savedAt === '2026-11-06T00:00:00.000Z'))));
-      if (oldDemo) {
-        const migrated = songs.map(song => song.id === demoSong.id ? { ...demoSong } : song);
-        write('songs', migrated);
-        return migrated;
-      }
-      return songs;
+      return read('songs', []).filter(song => !(song.id === 'song-1793940787462' &&
+        (song.demoVersion === 2 || song.savedAt === '2026-11-06T00:00:00.000Z' ||
+        (song.demoVersion === 3 && song.savedAt === '2026-11-20T00:00:00.000Z'))));
     },
+    getCollectionTracks() { return [...this.getSongs(), ...examples]; },
     saveSong(song) { const songs = this.getSongs().filter(item => item.id !== song.id); songs.unshift(song); return write('songs', songs.slice(0, 40)); },
     getDraft: () => read('draft', null),
     saveDraft: draft => write('draft', draft),

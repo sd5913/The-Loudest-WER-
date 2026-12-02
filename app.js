@@ -112,7 +112,7 @@ function startAiSong(){const audio=$('#aiSongAudio');if(!aiSongData)return;audio
 async function loadSamples(){
  const Decoder=window.OfflineAudioContext||window.webkitOfflineAudioContext;
  const decoder=context||(Decoder?new Decoder(1,1,44100):new(window.AudioContext||window.webkitAudioContext)());
- if(!sampleLoad)sampleLoad=(async()=>{for(const p of [...pets,...petTypes]){const sample=p.sampleId||p.id;if(!p.custom&&!sampleBuffers.has(p.id)){try{const response=await fetch(`assets/sounds/${p.sampleFile||sample+"-call.wav"}?v=3`);if(response.ok)sampleBuffers.set(p.id,await decoder.decodeAudioData(await response.arrayBuffer()))}catch{}}if((p.customAudioData||p.audioData)&&!customBuffers.has(p.id)){try{const raw=atob((p.customAudioData||p.audioData).split(',').pop()),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));const restored=await decoder.decodeAudioData(bytes.buffer);customBuffers.set(p.id,restored);let peak=0;for(let c=0;c<restored.numberOfChannels;c++)for(const value of restored.getChannelData(c))peak=Math.max(peak,Math.abs(value));customLevels.set(p.id,p.customLevel??Math.min(2.5,.55/Math.max(peak,.001)));p.tone='custom'}catch{}}}})();
+ if(!sampleLoad)sampleLoad=(async()=>{for(const p of [...pets,...petTypes]){const sample=p.sampleId||p.id;if(!p.custom&&!sampleBuffers.has(p.id)){try{const response=await fetch(`assets/sounds/${({hamster:"hamster-voice.MP3","sea-otter":"seaotter-voice.MP3"})[p.id]||p.sampleFile||sample+"-call.wav"}?v=3`);if(response.ok)sampleBuffers.set(p.id,await decoder.decodeAudioData(await response.arrayBuffer()))}catch{}}if((p.customAudioData||p.audioData)&&!customBuffers.has(p.id)){try{const raw=atob((p.customAudioData||p.audioData).split(',').pop()),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));const restored=await decoder.decodeAudioData(bytes.buffer);customBuffers.set(p.id,restored);let peak=0;for(let c=0;c<restored.numberOfChannels;c++)for(const value of restored.getChannelData(c))peak=Math.max(peak,Math.abs(value));customLevels.set(p.id,p.customLevel??Math.min(2.5,.55/Math.max(peak,.001)));p.tone='custom'}catch{}}}})();
  await sampleLoad;await loadSingingMeow(decoder);samplesReady=true;if(context&&pets.some(p=>p.source==='instrument'))await loadInstrumentSamples();renderClipUI();
 }
 async function loadSingingMeow(decoder=context){if(!singingLoad)singingLoad=fetch('assets/sounds/pet-singing-meow.wav?v=1').then(async response=>{if(response.ok)singingBuffer=await decoder.decodeAudioData(await response.arrayBuffer())}).catch(()=>{});await singingLoad}
@@ -135,7 +135,7 @@ function render(){
  $('#trackNumbers').innerHTML=Array.from({length:16},(_,i)=>{const step=pageStart()+i;return `<span class="${step>=stepCount()?'outside-meter':''}">${step+1}</span>`}).join('');
  $('#petCards').innerHTML=pets.map(p=>`<div data-pet-id="${p.id}" class="track-row ${p.id===selected?'selected':''} ${p.muted?'muted':''}"><button class="track-pet" data-select="${p.id}" aria-pressed="${p.id===selected}">${sprite(p)}<span><b>${html(p.name)}</b><small>${p.muted?'Muted':p.source==='instrument'?`♬ ${instruments.find(i=>i.id===p.instrument)?.name||'Piano'}`:p.id==='cat'&&p.tone==='sample'?'♫ Cat meow':p.tone==='meow'?'♫ Singing Meow':p.asset==='dachshund'&&p.tone==='sample'?'♫ Short bark':p.asset==='samoyed'&&p.tone==='sample'?'♫ Bright bark':p.asset==='samoyed'&&p.tone==='signature'?'♫ Snowy synth':p.asset==='hamster'&&p.tone==='signature'?'♫ Tiny synth':p.asset==='sea-otter'&&p.tone==='signature'?'♫ Soft synth':'Playing'}</small></span></button><button class="track-mute" data-mute="${p.id}" type="button" aria-label="${p.muted?'Unmute':'Mute'} ${html(p.name)}">${p.muted?'◌':'♫'}</button><button class="track-remove" data-remove="${p.id}" type="button" aria-label="Remove ${html(p.name)} from stage" title="Remove" ${pets.length<=1?'disabled':''}>×</button><div class="track-steps">${Array.from({length:16},(_,cell)=>{const i=pageStart()+cell;return `<button type="button" class="${effectiveSteps(p).includes(i)?'enabled':''} ${playing&&beat===i?'current':''} ${p.id===selected&&focusBeat===i?'edit-target':''} ${i>=stepCount()?'outside-meter':''}" data-track="${p.id}" data-step="${i}" aria-label="${html(p.name)} beat ${i+1} ${effectiveSteps(p).includes(i)?'on':'off'}" aria-pressed="${effectiveSteps(p).includes(i)}" ${i>=stepCount()?'disabled':''}>${trackNoteLabel(p,i)}</button>`}).join('')}</div></div>`).join('');
  const positions=positioning?positionDraft:WERStore.getStagePositions($('#sceneSelect').value);
- if(!activeDrag)$('#stagePets').innerHTML=pets.map((p,i)=>{const {x,y}=stagePosition(p,i,positions);return `<button class="stage-pet ${p.id===selected?'selected':''} ${p.muted?'muted':''}" data-id="${p.id}" style="left:${x}%;top:${y}%" aria-label="${positioning?'Move':'Select'} ${html(p.name)} · ${positioning?'':''}${html(kindZh[p.kind]||'')}" aria-pressed="${p.id===selected}">${sprite(p)}<span class="pet-label">${html(p.name)}</span></button>`}).join('');
+ if(!activeDrag)$('#stagePets').innerHTML=pets.map((p,i)=>{const {x,y}=stagePosition(p,i,positions);return `<button class="stage-pet ${p.id===selected?'selected':''} ${p.muted?'muted':''}" data-id="${p.id}" style="left:${x}%;top:${y}%" aria-label="${positioning?'Move':'Select'} ${html(p.name)} · ${positioning?'':''}${html(kindZh[p.kind]||'')}" aria-pressed="${p.id===selected}">${sprite(p)}<canvas class="pet-motion" width="256" height="256" hidden aria-hidden="true"></canvas><span class="pet-label">${html(p.name)}</span></button>`}).join('');
  const pet=pets.find(p=>p.id===selected)||pets[0];if(!pet)return;
  selected=pet.id;$('#portrait').innerHTML=sprite(pet);$('#petName').textContent=pet.name;$('#petRole').textContent=pet.source==='instrument'?`♬ ${instruments.find(item=>item.id===pet.instrument)?.name||'Piano'}`:`${pet.role}`;
  $('#solfegeTarget').textContent=`Beat ${focusBeat+1}`;
@@ -143,6 +143,7 @@ function render(){
  $('#solfegeKeys').innerHTML=solfegeNames.map((name,index)=>{const row=solfegeRows[index],active=effectiveSteps(pet).includes(focusBeat)&&pet.notes?.[focusBeat%clipPatternSteps(pet)]===row;return `<button type="button" data-solfege-row="${row}" class="${active?'active':''}" aria-label="${html(pet.name)} ${name} beat ${focusBeat+1}" aria-pressed="${active}"><b>${name}</b></button>`}).join('');
  $('#volume').value=pet.volume;$('#pitch').value=pet.pitch;$('#volumeValue').textContent=`${pet.volume}%`;$('#pitchValue').textContent=`${pet.pitch>0?'+':''}${pet.pitch} st`;
  $('#repeat').value=pet.repeat;renderInstrumentPicker(pet);const hasCustom=customBuffers.has(pet.id);$('#voice').value=hasCustom&&pet.tone==='custom'?'custom':pet.tone==='custom'?'signature':pet.tone||'signature';$('#voice option[value="sample"]').textContent=pet.id==='cat'?'Cat meow':pet.asset==='dachshund'?'Short bark':pet.asset==='samoyed'?'Bright barks':'Sample call';$('#voice option[value="custom"]').hidden=!hasCustom;$('#voice option[value="custom"]').textContent=hasCustom?`My electronic voice · ${pet.customVoiceName}`:'My electronic voice';$('#sourceRecord').innerHTML=recording?'■ Stop <small></small>':'◉ Record <small></small>';$('#voiceStatus').textContent=recording?.petId===pet.id?'Recording… click Stop to finish':hasCustom?`${pet.customVoiceName} · Converted on this device`:'WAV / MP3 / M4A · up to 12s, 16MB · local only';$('#mute').textContent=pet.muted?'Unmute pet':'Mute pet';$('#toneStrength').value=pet.strength??70;$('#toneStrengthValue').textContent=`${pet.strength??70}%`;$('#echo').value=pet.echo??0;$('#echoValue').textContent=`${pet.echo??0}%`;$('#remove').disabled=pets.length<=1||positioning;
+ if(pet.tone==='sample'&&samplesReady&&!sampleBuffers.has(pet.id))$('#voiceStatus').textContent='Recording unavailable · synthesized voice used for playback and export.';
  $('#rhythm').innerHTML=Array.from({length:16},(_,cell)=>{const i=pageStart()+cell;return `<button class="${effectiveSteps(pet).includes(i)?'enabled':''} ${playing&&beat===i?'current':''} ${i>=stepCount()?'outside-meter':''}" data-step="${i}" aria-label="Beat ${i+1}, ${effectiveSteps(pet).includes(i)?'on':'off'}" ${i>=stepCount()?'disabled':''}>${String(i+1).padStart(2,'0')}</button>`}).join('');
  $('#choices').innerHTML=petTypes.filter(p=>!pets.some(a=>a.id===p.id)).map(p=>`<button data-add="${p.id}">${sprite(p)}<b>${html(p.name)}</b><small>${html(p.kind)} · ${html(kindZh[p.kind]||'')} · ${html(p.role.split(' ').slice(1).join(' '))}</small></button>`).join('')||'<p>Your band is full! Six friends, one very happy stage.</p>';
  $('#add').disabled=pets.length>=6||positioning;$('#play').innerHTML=playing?'Ⅱ <span>Pause the band</span>':'▶ <span>Play together</span>';$('#stageState').textContent=playing?'● The little band is playing':'● Ready when you are';
@@ -166,8 +167,8 @@ function captureSession(){
   aiSongPrompt:$('#aiSongPrompt').value,aiSongDuration:$('#aiSongDuration').value,
   aiSongInstrumental:$('#aiSongInstrumental').checked,aiSamplePrompt:$('#aiSoundPrompt').value,
   ...getComposerSaveState(),
-  pets:pets.map(({id,name,volume,pitch,tone,strength,echo,repeat,muted,steps,notes,source,instrument,customAudioData,audioData,customVoiceName,customLevel,remixPitch,kind,asset,image,sampleId,sampleFile,base,wave,custom,aiPerformance,clipStart,clipEnd,clipRepeats})=>
-   ({id,name,volume,pitch,tone,strength,echo,repeat,muted,steps:[...steps],notes:notes?{...notes}:{},source:source||'voice',instrument:instrument||'piano',customAudioData:customAudioData||audioData||'',customVoiceName:customVoiceName||'My uploaded voice',customLevel,remixPitch,kind,asset,image,sampleId,sampleFile,base,wave,custom,aiPerformance,clipStart:clipStart||0,clipEnd:clipEnd??1,clipRepeats:clipRepeats||1}))};
+  pets:pets.map(({id,name,volume,pitch,tone,strength,echo,repeat,muted,steps,notes,source,instrument,customAudioData,audioData,customVoiceName,customLevel,remixPitch,kind,asset,image,sampleId,sampleFile,base,wave,custom,aiPerformance,clipStart,clipEnd,clipRepeats,emotion})=>
+   ({id,name,volume,pitch,tone,strength,echo,repeat,muted,steps:[...steps],notes:notes?{...notes}:{},source:source||'voice',instrument:instrument||'piano',customAudioData:customAudioData||audioData||'',customVoiceName:customVoiceName||'My uploaded voice',customLevel,remixPitch,kind,asset,image,sampleId,sampleFile,base,wave,custom,aiPerformance,clipStart:clipStart||0,clipEnd:clipEnd??1,clipRepeats:clipRepeats||1,emotion:emotion||'auto'}))};
 }
 function restoreSession(saved){
  if(!Array.isArray(saved?.pets))return false;
@@ -246,6 +247,7 @@ function advancePetFrame(id){
  animationFrames.set(id,frame+1);
 }
 function animate(id){
+ window.WERPetMotion?.hit(id);
  const el=stagePet(id);if(!el)return;
  advancePetFrame(id);
  el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');
@@ -277,7 +279,7 @@ function drawScene(){const c=$('#landscape'),x=c.getContext('2d'),scene=$('#scen
  // skyline/clouds
  for(const [a,b] of [[12,58],[94,73],[184,42],[330,69]]){rect(a,b,43,7,'#e6b6a3');rect(a+8,b-6,19,8,'#e6b6a3');rect(a+24,b-4,12,6,'#e6b6a3');rect(a+6,b+7,31,4,'#ecc4aa')}if(scene==='sunset'){rect(0,213,640,51,'#607d70');for(let i=0;i<22;i++){const a=i*31;rect(a,203+(i*11%21),30,16,'#506d68');rect(a+8,197+(i*7%18),14,20,'#6b806d')}rect(0,260,640,80,'#c39873');rect(0,263,640,4,'#f1c493');for(let i=0;i<6;i++){rect(23+i*108,277,43,4,'#e7c598');rect(44+i*91,295,48,4,'#e7c598')}for(const a of [75,560]){rect(a,178,3,81,'#594c67');rect(a-5,166,13,14,'#ffe29b')}}
 }
-function loadBackground(){const image=$('#sceneArt'),canvas=$('#landscape'),scene=stageScenes[$('#sceneSelect').value]||sharedScenes[0];if(!scene)return;image.classList.remove('loaded');canvas.hidden=false;image.onload=()=>{image.classList.add('loaded');canvas.hidden=true};image.onerror=()=>{image.classList.remove('loaded');canvas.hidden=false};image.alt=`${scene.name} pixel music stage · ${scene.zh}`;$('#sceneLabel').textContent=`✦ ${scene.name.toUpperCase()}${scene.zh?` · ${scene.zh}`:''}`;image.src=scene.src;if(image.complete&&image.naturalWidth)image.onload()}
+function loadBackground(){const image=$('#sceneArt'),canvas=$('#landscape'),scene=stageScenes[$('#sceneSelect').value]||sharedScenes[0];if(!scene)return;image.classList.remove('loaded');canvas.hidden=false;image.onload=()=>{image.classList.add('loaded');canvas.hidden=true;};image.onerror=()=>{image.classList.remove('loaded');canvas.hidden=false;surround.hidden=true};image.alt=`${scene.name} pixel music stage · ${scene.zh}`;$('#sceneLabel').textContent=`✦ ${scene.name.toUpperCase()}${scene.zh?` · ${scene.zh}`:''}`;image.src=scene.src;if(image.complete&&image.naturalWidth)image.onload()}
 function applyTemplate(i){currentTemplate=i;const t=templates[i];songLength=1;phrasePage=0;$('#tempo').value=t.tempo;pets.forEach(p=>{p.steps=(t.steps[p.id]||[0,8]).slice();p.clipRepeats=1;p.notes={};p.muted=false});render();setStudioHint('Press Play together to hear this mood');notify(`${t.name} is ready · ${t.name}`)}
 $('#play').addEventListener('click',togglePlay);$('#stop').addEventListener('click',async()=>{playing=false;clearTimeout(timer);stopWave();pauseAiSong();if(context?.state==='running')await context.suspend();loop=0;beat=-1;startTime=0;render();notify('Playback stopped')});
 let suppressedPetClick=null;
@@ -302,7 +304,7 @@ petDragSurface.addEventListener('pointerdown',e=>{
   drag.ready=true;el.classList.add('drag-ready');
   $('#stageState').textContent='● Drag to move · release to place';
  },320);
- petDragSurface.setPointerCapture(e.pointerId);
+ el.setPointerCapture(e.pointerId);
 });
 petDragSurface.addEventListener('pointermove',e=>{
  if(!activeDrag||e.pointerId!==activeDrag.pointerId)return;
@@ -324,7 +326,7 @@ function finishPetDrag(e){
  if(!activeDrag||e.pointerId!==activeDrag.pointerId)return;
  const d=activeDrag;activeDrag=null;clearTimeout(d.holdTimer);
  d.el.classList.remove('dragging','drag-ready');
- if(petDragSurface.hasPointerCapture(e.pointerId))petDragSurface.releasePointerCapture(e.pointerId);
+ if(d.el.hasPointerCapture(e.pointerId))d.el.releasePointerCapture(e.pointerId);
  if(e.type==='pointercancel'){d.el.style.left=d.originalX;d.el.style.top=d.originalY;}
  else if(d.moved){savePetPlacement(d.id,parseFloat(d.el.style.left),parseFloat(d.el.style.top));scheduleDraftSave();}
  if(d.moved||d.ready||d.cancelled){suppressedPetClick=d.id;setTimeout(()=>suppressedPetClick=null,350);}
@@ -508,6 +510,36 @@ document.querySelector('#loopPlayback').addEventListener('change',e=>{
  loopPlayback=e.target.checked;
  notify(loopPlayback?'Loop on':'Play once');
 });
+const localGenerationHint = 'Open the Studio at http://127.0.0.1:8766/studio.html to generate music.';
+if (location.protocol === 'file:') $('#aiSongStatus').textContent = localGenerationHint;
+
+async function requestGeneratedAudio(path, payload) {
+ if (location.protocol === 'file:') throw new Error(localGenerationHint);
+ let response;
+ try {
+  response = await fetch(path, {
+   method: 'POST',
+   headers: { 'Content-Type': 'application/json' },
+   body: JSON.stringify(payload)
+  });
+ } catch {
+  throw new Error('Could not reach the generation server. Check your connection and try again.');
+ }
+
+ switch (response.status) {
+  case 404:
+  case 405: throw new Error('This preview has no generation server. Open the Studio through its local server or deployed site.');
+  case 503: throw new Error('Generation is unavailable. Check the server configuration.');
+  case 429: throw new Error('Generation limit reached. Try again later.');
+  case 502: throw new Error('ElevenLabs could not generate audio. Try again later.');
+ }
+ if (!response.ok) throw new Error('Generation unavailable');
+ if (!response.headers.get('Content-Type')?.startsWith('audio/')) {
+  throw new Error('The generation server did not return audio.');
+ }
+ return response;
+}
+
 let pendingAiSample=null;
 document.querySelector('#generateAiSample').addEventListener('click',async()=>{
  const button=document.querySelector('#generateAiSample'),status=document.querySelector('#aiSampleStatus');
@@ -518,8 +550,7 @@ document.querySelector('#generateAiSample').addEventListener('click',async()=>{
  pendingAiSample=null;useButton.hidden=true;
  button.disabled=true;status.textContent='Generating a short sample……';
  try{
-  const response=await fetch(speech?'/api/generate-speech':'/api/generate-sample',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:idea})});
-  if(!response.ok)throw new Error(response.status===503?'API key is not configured · API':'Generation unavailable');
+  const response = await requestGeneratedAudio(speech ? '/api/generate-speech' : '/api/generate-sample', { text: idea });
   context ||= new(window.AudioContext||window.webkitAudioContext)();
   await context.resume();
   const buffer=await context.decodeAudioData(await response.arrayBuffer());
@@ -542,8 +573,11 @@ $('#generateAiSong').addEventListener('click',async()=>{
  if(idea.length<8){status.textContent='Describe the song in a little more detail';return}
  button.disabled=true;status.textContent='Composing a full song……';
  try{
-  const response=await fetch('/api/generate-song',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:idea,duration_ms:Number($('#aiSongDuration').value),instrumental:$('#aiSongInstrumental').checked})});
-  if(!response.ok)throw new Error(response.status===503?'API key is not configured · API':'Song generation unavailable');
+  const response = await requestGeneratedAudio('/api/generate-song', {
+   text: idea,
+   duration_ms: Number($('#aiSongDuration').value),
+   instrumental: $('#aiSongInstrumental').checked
+  });
   const blob=await response.blob();
   aiSongData=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob)});
   pauseAiSong();aiSongRange={start:0,end:0};aiSongVolume=70;showAiSong();

@@ -34,7 +34,7 @@
 .ai-performer-details .ai-performers{padding:12px;margin:8px 0;border-radius:12px}.ai-performer-details .ai-performer-heading{display:none}.ai-performer-details .ai-input-actions{display:none}.ai-performer-details .ai-performers>small{display:none}
 #aiCreation .ai-song-panel{padding:0;background:transparent;border:0;margin:22px 0 0}
 .ai-song-heading>small{display:none}
-#aiCreation .ai-song-heading h2{font-size:18px!important}
+#aiCreation .ai-song-heading h2{font-size:var(--wer-h2-size)!important}
 #aiCreation #aiSongPrompt{background:#3b2945;border:1px solid #8b6599;border-radius:12px;resize:vertical;min-height:70px;font:14px/1.5 Arial,sans-serif;color:#f6e4f6;padding:12px}
 #aiCreation #aiSongPrompt:focus{outline:2px solid #e99ed2;outline-offset:2px}
 .ai-song-panel>label[for=aiSongPrompt]{display:none}
@@ -58,7 +58,7 @@
 .layout-eleven{border-top:1px solid #70507d;padding-top:20px;margin-top:22px}.layout-eleven>p{color:#bda3c9;font-size:13px;line-height:1.6}.layout-eleven .ai-task-tabs{margin:14px 0}.layout-eleven .ai-task-tabs button{font-size:12px;min-height:40px;padding:10px 14px}
 #layoutUpload .voice-drop-zone{margin:0;width:100%;min-height:170px;border:1.5px dashed #b08cb9;border-radius:18px;background:#33223f;box-shadow:none;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:24px}
 #layoutUpload .voice-drop-zone b{font-size:17px}#layoutUpload .voice-drop-zone span{font-size:12px;color:#cbb1d8}#layoutUpload #voiceStatus{font-size:12px;color:#c4aacd;line-height:1.5;margin:12px 0}
-.ai-listen-column .ai-example{border-radius:16px;margin:20px 0;padding:18px}.ai-listen-column .ai-example h2{font-size:18px!important}.ai-listen-column .ai-example p,.ai-listen-column .ai-example small{font-size:12px;color:#c7aed2}.ai-input-column>.ai-listen-note{font-size:12px;color:#bda3c8;line-height:1.6}
+.ai-listen-column .ai-example{border-radius:16px;margin:20px 0;padding:18px}.ai-listen-column .ai-example h2{font-size:var(--wer-h2-size)!important}.ai-listen-column .ai-example p,.ai-listen-column .ai-example small{font-size:12px;color:#c7aed2}.ai-input-column>.ai-listen-note{font-size:12px;color:#bda3c8;line-height:1.6}
 #aiCreation .ai-song-panel>p,#aiCreation .ai-song-heading>small{display:block}
 /* Mode switches use the same pill shape for anchors and buttons. */
 .studio-page .ai-mode-switch{border-radius:999px!important;padding:4px;gap:4px;align-items:stretch}

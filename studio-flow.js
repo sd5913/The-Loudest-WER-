@@ -31,7 +31,7 @@
  }
  function showView(){
   const route=location.hash.slice(1);
-  const view=['ai','manual'].includes(route)?route:'choose';
+  const view = route === '' ? 'ai' : ['ai', 'manual'].includes(route) ? route : 'choose';
   if(playing&&view!=='manual')togglePlay();
   if(view!=='ai')pauseAiSong();
   document.body.dataset.studioView=view;

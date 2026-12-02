@@ -1,28 +1,66 @@
-/* Independent desktop scrolling; music and API handlers stay unchanged. */
+/* Arrange the stage and its tools in each Studio mode. */
 (() => {
- const q=s=>document.querySelector(s),aiLeft=q('.ai-listen-column'),aiRight=q('.ai-input-column');
- const manualLeft=q('.manual-stage-dock'),manualRight=q('#petMixer');
- const performance=q('.ai-performance-result');aiLeft.prepend(performance);
- const rail=q('.scene-rail');
- const stageHeading=document.createElement('div');stageHeading.className='ai-result-heading manual-performance-heading';stageHeading.innerHTML='<h2>Your pet performance</h2><p>Choose a scene, move your pets, then listen and save.</p>';manualLeft.prepend(stageHeading);
- const columns=[aiLeft,aiRight,manualLeft,manualRight];
- columns.forEach((column,i)=>{column.classList.add('studio-scroll-column');column.tabIndex=0;column.setAttribute('role','region');column.setAttribute('aria-label',['AI stage and previews','AI sound and generation controls','Manual stage and playback','Manual sound and composition controls'][i])});
- const desktop=matchMedia('(min-width: 901px)');
- function measure(){
-  if(!desktop.matches)return;
-  const mode=document.body.dataset.studioView;
-  const grid=mode==='ai'?q('.ai-create-grid'):mode==='manual'?q('.workspace .left-column'):null;
-  if(!grid)return;
-  const top=grid.getBoundingClientRect().top;
-  const height=Math.max(300,Math.floor(window.innerHeight-Math.max(0,top)-42));
-  grid.style.setProperty('--studio-column-height',height+'px');
- }
- function route(){
-  if(document.body.dataset.studioView==='manual'){manualLeft.prepend(stageHeading);manualLeft.insertBefore(rail,q('.bottom-row'));}
-  requestAnimationFrame(measure);
- }
- window.addEventListener('resize',measure);desktop.addEventListener('change',measure);window.addEventListener('hashchange',route);
- if(document.fonts?.ready)document.fonts.ready.then(measure);
- if(window.ResizeObserver){const observer=new ResizeObserver(measure);observer.observe(q('.topbar'))}
- route();
+  const aiGrid = document.querySelector('.ai-create-grid');
+  const performance = document.querySelector('.ai-performance-result');
+  const aiTools = document.createElement('div');
+  aiTools.className = 'studio-ai-tools';
+  const backing = aiGrid.querySelector('.layout-eleven');
+  const petMusic = aiGrid.querySelector('.ai-input-column');
+  function panelSwitch(label, options) {
+    const group = document.createElement('div');
+    group.className = 'studio-music-switch';
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', label);
+
+    const buttons = options.map(([text, id, panel]) => {
+      panel.id = id;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'soft';
+      button.textContent = text;
+      button.setAttribute('aria-controls', id);
+      group.append(button);
+      return button;
+    });
+
+    function activate(index) {
+      options.forEach(([, , panel], i) => {
+        panel.hidden = i !== index;
+        buttons[i].setAttribute('aria-pressed', String(i === index));
+      });
+    }
+    buttons.forEach((button, index) => button.addEventListener('click', () => activate(index)));
+    activate(0);
+    return group;
+  }
+
+  const musicSwitch = panelSwitch('Music type', [
+    ['Backing music', 'studioBackingTools', backing],
+    ['Pet music', 'studioPetMusicTools', petMusic]
+  ]);
+  aiTools.append(musicSwitch, backing, petMusic, performance.querySelector('.ai-result-actions'));
+
+  const bandTools = document.createElement('div');
+  bandTools.className = 'studio-stage-band';
+  const ownedPets = document.createElement('div');
+  const band = petMusic.querySelector('.ai-performer-details');
+  const bandSwitch = panelSwitch('Stage pets', [
+    ['My Pets', 'studioOwnedPetsTools', ownedPets],
+    ['Manage band', 'studioBandTools', band]
+  ]);
+  bandTools.append(bandSwitch, ownedPets, band);
+  performance.append(bandTools);
+  aiGrid.prepend(performance);
+  performance.after(aiTools);
+
+  const manualStage = document.querySelector('.manual-stage-dock');
+  const rail = document.querySelector('.scene-rail');
+  function arrangeManualStage() {
+    if (document.body.dataset.studioView !== 'manual') return;
+    manualStage.append(rail);
+    document.querySelector('#petMixer .pet-mixer-body').append(document.querySelector('.bottom-row'));
+  }
+
+  window.addEventListener('hashchange', arrangeManualStage);
+  arrangeManualStage();
 })();

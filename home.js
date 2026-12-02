@@ -39,12 +39,13 @@ document.addEventListener('pointerdown',e=>{const item=e.target.closest('.room-p
 document.addEventListener('pointermove',e=>{if(!moving)return;if(!moving.moved&&Math.hypot(e.clientX-moving.x,e.clientY-moving.y)<4)return;moving.moved=true;const width=moving.item.getBoundingClientRect().width/moving.sceneRect.width*100,height=moving.item.getBoundingClientRect().height/moving.sceneRect.height*100;moving.item.style.left=`${Math.max(0,Math.min(100-width,moving.left+(e.clientX-moving.x)/moving.sceneRect.width*100))}%`;moving.item.style.top=`${Math.max(0,Math.min(100-height,moving.top+(e.clientY-moving.y)/moving.sceneRect.height*100))}%`;e.preventDefault();},{passive:false});
 function finishMove(){if(!moving)return;if(moving.moved){savePosition(document.body.dataset.time,moving.item);ignoreNextClick=true;$('#roomStatus').textContent='Position saved';setTimeout(()=>ignoreNextClick=false,100);}moving=null;}
 document.addEventListener('pointerup',finishMove);document.addEventListener('pointercancel',finishMove);
-document.addEventListener('click',e=>{if(!ignoreNextClick&&(!document.body.classList.contains('layout-editing')||!e.target.closest('.room-pet')))return;e.preventDefault();e.stopPropagation();},true);
-const petCall=new Audio('assets/sounds/cat-call.wav');petCall.volume=.45;
+document.addEventListener('click',e=>{if(!e.target.closest('.room-pet')||(!ignoreNextClick&&!document.body.classList.contains('layout-editing')))return;e.preventDefault();e.stopPropagation();},true);
+const petCall = new Audio();
+petCall.volume = .45;
 const roomPets={
-  'mystery-cat':{name:'Mystery Cat',zh:'',rate:.78},
-  'orange-cat':{name:'Orange Cat',zh:'',rate:1},
-  'white-cat':{name:'White Cat',zh:'',rate:1.3}
+  'mystery-cat':{name:'Mystery Cat',file:'preview-gray-cat.wav'},
+  'orange-cat':{name:'Orange Cat',file:'preview-dachshund.wav'},
+  'white-cat':{name:'White Cat',file:'starter-samoyed.mp3'}
 };
 document.querySelectorAll('[data-room-pet]').forEach(button=>button.addEventListener('click',()=>{
   
@@ -52,7 +53,9 @@ document.querySelectorAll('[data-room-pet]').forEach(button=>button.addEventList
   const wasZoomed=button.classList.contains('is-zoomed');
   document.querySelectorAll('.room-pet.is-zoomed').forEach(item=>{item.classList.remove('is-zoomed');item.setAttribute('aria-pressed','false');});
   if(!wasZoomed){button.classList.add('is-zoomed');button.setAttribute('aria-pressed','true');}
-  petCall.pause();petCall.currentTime=0;petCall.playbackRate=pet.rate;petCall.play().catch(()=>{});
+  petCall.pause();
+  petCall.src = 'assets/sounds/' + pet.file;
+  petCall.play().catch(() => {});
   $('#roomStatus').textContent=`${pet.name} says hello`;
 }));
 // A couple of recent sessions make the home feel lived in.

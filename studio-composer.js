@@ -72,8 +72,8 @@ function renderComposer(){
  document.querySelector('#melodyTitle').textContent=`Melody${p.name}）`;
  const notes=p.notes||{};
  document.querySelector('#melodyGrid').innerHTML=noteNames[musicKey].map((name,row)=>
-  `<div class="note-name">${name}</div>`+
-  Array.from({length:16},(_,i)=>{const step=pageStart()+i,base=step%clipPatternSteps(p);return `<button type="button" class="note-cell ${notes[base]===row&&effectiveSteps(p).includes(step)?'on':''} ${step>=stepCount()?'outside-meter':''} ${playing&&step===beat?'current':''}" data-note-step="${step}" data-note-row="${row}" aria-label="${p.name} ${name} beat ${step+1}" aria-pressed="${notes[base]===row&&effectiveSteps(p).includes(step)}" ${step>=stepCount()?'disabled':''}></button>`}).join('')
+  `<div class="note-name" title="${name}">${solfegeForRow[row]}</div>`+
+  Array.from({length:16},(_,i)=>{const step=pageStart()+i,base=step%clipPatternSteps(p);return `<button type="button" class="note-cell ${notes[base]===row&&effectiveSteps(p).includes(step)?'on':''} ${step>=stepCount()?'outside-meter':''} ${playing&&step===beat?'current':''}" data-note-step="${step}" data-note-row="${row}" aria-label="${p.name} ${solfegeForRow[row]} (${name}) beat ${step+1}" aria-pressed="${notes[base]===row&&effectiveSteps(p).includes(step)}" ${step>=stepCount()?'disabled':''}></button>`}).join('')
  ).join('');
 
 }

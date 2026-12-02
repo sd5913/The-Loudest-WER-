@@ -58,14 +58,14 @@ async function exportAiSong(mix,offline,sectionSeconds){
   source.connect(gain).connect(mix);source.start(at,start,duration);source.stop(at+duration+.01);
  }
 }
-async function renderExportAudio({loops=1}={}){
+async function renderExportAudio({loops=1,soloPetId=null,includeBacking=true}={}){
  loops=[1,2,4].includes(loops)?loops:1;
- if(!pets.some(p=>!p.muted&&effectiveSteps(p).length)||!pets.length){
-  if(!chordEnabled&&!aiSongData)throw new Error('Add a sound before exporting');
+ if(!pets.some(p=>!p.muted&&(!soloPetId||p.id===soloPetId)&&effectiveSteps(p).length)||!pets.length){
+  if(soloPetId||!includeBacking||(!chordEnabled&&!aiSongData))throw new Error('Add a sound before exporting');
  }
  context ||= new(window.AudioContext||window.webkitAudioContext)();
  await loadSamples();
- if(pets.some(p=>p.source==='instrument'))await loadInstrumentSamples();
+ if(pets.some(p=>(!soloPetId||p.id===soloPetId)&&p.source==='instrument'))await loadInstrumentSamples();
  const bpm=Number($('#tempo').value)||92,seconds=stepCount()*loops*60/bpm,sampleRate=44100;
  const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
  if(!Offline)throw new Error('This browser cannot export WAV');
@@ -78,12 +78,12 @@ async function renderExportAudio({loops=1}={}){
   const step=absoluteStep%stepCount(),cycle=Math.floor(absoluteStep/stepCount());
   const at=.04+absoluteStep*60/bpm;
   for(const p of pets){
-   if(p.muted||!petPlaysInLoop(p,cycle)||!effectiveSteps(p).includes(step))continue;
+   if(p.muted||(soloPetId&&p.id!==soloPetId)||!petPlaysInLoop(p,cycle)||!effectiveSteps(p).includes(step))continue;
    schedulePetBeat(p,step,at,60/bpm,(time,offset,length)=>exportVoice(p,time,offset,mix,offline,length));
   }
-  scheduleBacking(offline,mix,step,at,bpm);
+  if(includeBacking)scheduleBacking(offline,mix,step,at,bpm);
  }
- await exportAiSong(mix,offline,seconds);
+ if(includeBacking&&!soloPetId)await exportAiSong(mix,offline,seconds);
  return offline.startRendering();
 }
 function wavBlob(buffer){

@@ -76,3 +76,80 @@ body.home-page .home-lower{display:none!important}
 .mixer-pet-switcher .mixer-pet-remove{padding:4px 9px;min-width:30px;justify-content:center;color:#ffc3d8;background:#42263f;font-size:20px}
 .mixer-pet-switcher .mixer-pet-remove:disabled{opacity:.35;cursor:not-allowed}
 .surprise span{display:block;font-size:11px;line-height:1.5;white-space:normal}
+
+/* Align the guide with the display drawn into the room artwork. */
+body.home-page .room-scene .room-guide {
+  inset: 36.6% auto auto 34.9%;
+  box-sizing: border-box;
+  width: 19.5%;
+  height: 20.2%;
+  display: grid;
+  align-content: center;
+  gap: 3%;
+  padding: 0 2px;
+  text-align: center;
+  background: #241735a8;
+  border: 0;
+}
+
+.room-guide-intro > span {
+  color: #ffc891;
+  font: 700 clamp(6px, .7vw, 10px) 'Courier New', monospace;
+}
+
+.home-page .room-guide .room-guide-title {
+  margin: 0;
+  font-size: clamp(7px, 1.2vw, 20px);
+}
+
+.home-page .room-guide > p {
+  font-size: clamp(6px, .9vw, 12px);
+}
+
+.room-guide-start {
+  position: absolute;
+  z-index: 8;
+  top: 76%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  width: max-content;
+  max-width: 90%;
+  padding: 0 12px;
+  text-align: center;
+  color: #fff0d6;
+  font-size: clamp(13px, 1.45vw, 22px);
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration: none;
+  text-shadow: 0 1px 3px #170f2a, 0 0 7px #ffd99599;
+  pointer-events: auto;
+  user-select: none;
+}
+
+.home-page .room-guide-start:hover,
+.home-page .room-guide-start:active {
+  transform: translate(-50%, -50%);
+  filter: none;
+  box-shadow: none !important;
+}
+
+.room-guide-start > span {
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .room-guide-start > span {
+    transition: transform 120ms ease-out;
+  }
+
+  .room-guide-start:active > span {
+    transform: scale(1.06);
+  }
+}
+
+.room-guide-start:focus-visible {
+  text-decoration: underline;
+}

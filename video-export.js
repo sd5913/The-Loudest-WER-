@@ -7,15 +7,16 @@
  dialog.innerHTML='<div class="titlebar lavender"><span>pet_performance.video</span><button type="button" class="plain" id="closeVideoExport" aria-label="Close video export">×</button></div><div class="dialog-body video-export-body"><h2>Your little music video</h2><p>Your stage, pets and music in one video. Everything is created on this device.</p><label class="video-length-label" for="videoLoops">Performance length<select id="videoLoops"><option value="1">1 round</option><option value="2">2 rounds</option><option value="4">4 rounds</option></select></label><canvas id="videoStagePreview" width="1280" height="540" aria-label="Music video stage preview"></canvas><video id="videoResult" controls playsinline hidden></video><p id="videoExportStatus" role="status" aria-live="polite">Choose a length, then create your video.</p><progress id="videoExportProgress" max="1" value="0" hidden aria-label="Video export progress"></progress><div class="video-export-actions"><button type="button" class="primary" id="startVideoExport">Create video</button><button type="button" class="soft" id="cancelVideoExport" hidden>Cancel</button><a id="downloadVideo" class="soft" hidden>Download video</a></div><small>MP4 when supported; otherwise WebM. Keep this tab open while recording.</small></div>';
  document.body.append(dialog);
  const canvas=q('#videoStagePreview'),ctx=canvas.getContext('2d'),status=q('#videoExportStatus');
- let sceneSnapshot=null,active=null,previewUrl='';
+ let sceneSnapshot=null,active=null,previewUrl='',snapshotRequest=0;
  const loadImage=async src=>{const image=new Image();image.src=src;await image.decode();return image};
  async function snapshotStage(){
+  if(window.WERPetMotion){await WERPetMotion.ready;await Promise.all(pets.map(async p=>{const item=WERPetMotion.resource(p);if(item)try{await item.image.decode()}catch{}}))}
   const stage=q('#stage').getBoundingClientRect();
   const box=el=>{const b=el.getBoundingClientRect();return {x:(b.left-stage.left)/stage.width,y:(b.top-stage.top)/stage.height,w:b.width/stage.width,h:b.height/stage.height}};
-  const captureImage=async el=>{if(el.tagName.toLowerCase()==='svg')return loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(el)));return loadImage(el.currentSrc||el.src)};
+  const captureImage=async el=>{if(el.tagName.toLowerCase()==='canvas')return loadImage(el.toDataURL());if(el.tagName.toLowerCase()==='svg')return loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(el)));return loadImage(el.currentSrc||el.src)};
   const background=await captureImage(q('#sceneArt'));
   const performers=await Promise.all([...q('#stagePets').children].map(async el=>{
-   const p=pets.find(p=>p.id===el.dataset.id),art=el.querySelector('img,svg');
+   const p=pets.find(p=>p.id===el.dataset.id),motion=el.querySelector('canvas.pet-motion:not([hidden])'),art=motion||el.querySelector('img,svg');
    if(!p||!art)return null;
    return {pet:{...p,steps:[...effectiveSteps(p)]},image:await captureImage(art),box:box(art),label:box(el.querySelector('.pet-label')),selected:p.id===selected};
   }));
@@ -38,7 +39,9 @@
   for(const item of s.performers){
    const p=item.pet,on=animate&&!p.muted&&petPlaysInLoop(p,cycle)&&p.steps.includes(step),bounce=on?Math.sin(Math.min(1,phase*2)*Math.PI)*9:0;
    ctx.save();ctx.globalAlpha=p.muted?.55:1;
-   drawContained(item.image,{...item.box,y:item.box.y-bounce/h});
+   const b={...item.box,y:item.box.y-bounce/h};
+   const motion=window.WERPetMotion?.draw(ctx,p,{x:b.x*w,y:b.y*h,w:b.w*w,h:b.h*h},animate?t:0);
+   if(!motion)drawContained(item.image,b);
    const label=item.label,x=label.x*w,y=label.y*h,lw=label.w*w,lh=Math.max(24,label.h*h);
    ctx.fillStyle='#fa9acb';ctx.fillRect(x+3,y+3,lw,lh);ctx.fillStyle=item.selected?'#ffe18c':'#241637';ctx.fillRect(x,y,lw,lh);ctx.strokeStyle=item.selected?'#ef9cc7':'#ffe18c';ctx.lineWidth=2;ctx.strokeRect(x,y,lw,lh);
    ctx.font=Math.max(12,Math.round(lh*.43))+'px monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=item.selected?'#29163a':'#fff0d6';ctx.fillText(p.name,x+lw/2,y+lh/2,lw-10);
@@ -52,12 +55,12 @@
  function dispose(run){cancelAnimationFrame(run.frame);clearTimeout(run.timeout);try{run.source?.stop()}catch{}run.stream?.getTracks().forEach(t=>t.stop());run.source?.disconnect();}
  function cancel(){if(!active)return;const run=active;run.cancelled=true;if(run.recorder?.state==='recording')run.recorder.stop();else{dispose(run);active=null;setBusy(false);}status.textContent='Video cancelled. Your composition is unchanged.';}
  q('#cancelVideoExport').addEventListener('click',cancel);
- q('#closeVideoExport').addEventListener('click',()=>{cancel();q('#videoResult').pause();dialog.close()});
- dialog.addEventListener('cancel',()=>{cancel();q('#videoResult').pause()});
+ q('#closeVideoExport').addEventListener('click',()=>{snapshotRequest++;cancel();q('#videoResult').pause();dialog.close()});
+ dialog.addEventListener('cancel',()=>{snapshotRequest++;cancel();q('#videoResult').pause()});
  trigger.addEventListener('click',async()=>{
   if(playing)await togglePlay();
-  dialog.showModal();status.textContent='Preparing your stage…';q('#videoResult').hidden=true;canvas.hidden=false;q('#downloadVideo').hidden=true;
-  try{sceneSnapshot=await snapshotStage();drawStage();for(const option of q('#videoLoops').options){const n=Number(option.value);option.textContent=n+' round'+(n>1?'s':'')+' · about '+Math.round(sceneSnapshot.steps*60/sceneSnapshot.bpm*n)+'s';}status.textContent='Ready. Create a video with your current stage and music.';}
+  const token=++snapshotRequest;q('#startVideoExport').disabled=true;sceneSnapshot=null;dialog.showModal();status.textContent='Preparing your stage…';q('#videoResult').hidden=true;canvas.hidden=false;q('#downloadVideo').hidden=true;
+  try{const snapshot=await snapshotStage();if(token!==snapshotRequest||!dialog.open)return;sceneSnapshot=snapshot;drawStage();q('#startVideoExport').disabled=false;for(const option of q('#videoLoops').options){const n=Number(option.value);option.textContent=n+' round'+(n>1?'s':'')+' · about '+Math.round(sceneSnapshot.steps*60/sceneSnapshot.bpm*n)+'s';}status.textContent='Ready. Create a video with your current stage and music.';}
   catch(error){sceneSnapshot=null;status.textContent='Stage preview unavailable: '+error.message;}
  });
  q('#startVideoExport').addEventListener('click',async()=>{

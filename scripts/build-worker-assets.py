@@ -38,7 +38,7 @@ def build():
     tracked = check_output(["git", "ls-files", "-z", "--", "assets"], cwd=ROOT)
     for name in tracked.decode().split("\0"):
         path = Path(name)
-        if (path.suffix in {".png", ".svg", ".wav", ".mp3"} or
+        if (path.suffix.lower() in {".png", ".svg", ".wav", ".mp3", ".webp", ".json"} or
             path.name in {"README.txt", "CREDITS.txt", "sample-sources.json"}):
             paths.add(path)
     if OUTPUT.exists():

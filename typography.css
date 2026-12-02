@@ -19,3 +19,19 @@ html body[class] .bottom-row>.step-title{flex-basis:100%;margin:0}
 html body[class] .band-section .section-heading h3{margin:0}
 html body[class] #petName{margin:0 0 6px}
 @media(max-width:650px){:root{--wer-h1-size:28px;--wer-h2-size:22px;--wer-h3-size:17px}html body[class] .creation-choice strong{font-size:22px!important}}
+
+/* Shared sizing and interaction feedback for text controls across public pages. */
+:root { --wer-control-size: 14px; --wer-selected-edge: #ffda92; }
+html body[class] :is(.topnav a.plain, .brand-languages button, .ai-mode-switch a, .ai-mode-switch button, .compose-tabs button, .source-actions button, .pet-mood-picker button, .save-cluster button, .pet-card-actions button, .pet-select, .track-options button, .adoption-copy button) {
+  font-size: var(--wer-control-size) !important;
+  font-weight: var(--wer-label-weight) !important;
+  line-height: 1.3;
+}
+html body[class] :is(.topnav .current, .ai-mode-switch .active, .compose-tabs [aria-selected=true], .pet-mood-picker [aria-pressed=true], .pet-select[aria-pressed=true], .track-choice[aria-pressed=true], .brand-languages [aria-pressed=true]) {
+  box-shadow: inset 0 -3px var(--wer-selected-edge) !important;
+}
+html body[class] :is(button,a,select,summary,input,textarea):focus-visible {
+  outline: 3px solid var(--wer-selected-edge) !important;
+  outline-offset: 2px;
+}
+@media (max-width: 650px) { :root { --wer-control-size: 13px; } }

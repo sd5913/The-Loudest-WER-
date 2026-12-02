@@ -67,3 +67,12 @@
 /* Track Loop applies to both arrangement tabs. */
 .studio-page .pet-mixer .sound-composition>.rhythm-loop.control{margin:0 0 18px!important;justify-content:flex-start;width:100%}
 .studio-page .sound-composition>.rhythm-loop small{text-align:left}
+
+.studio-page .arrangement-settings { margin:0 0 20px; border-radius:16px; }
+.studio-page .arrangement-settings-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:20px; }
+.studio-page .arrangement-settings-fields > label { display:flex!important; flex-wrap:wrap; align-items:center; gap:10px; width:auto!important; margin:0!important; }
+.studio-page .arrangement-settings-fields .setting-help { flex-basis:100%; color:#c6b0cf; font-size:13px; line-height:1.5; }
+
+.studio-page .control:has(#toneStrength) { display:none!important; }
+
+.studio-page .effect-panel { display:none!important; }

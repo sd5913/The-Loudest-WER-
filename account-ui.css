@@ -1,0 +1,24 @@
+html body .topbar .account-entry { margin-left:auto; flex:0 0 auto; white-space:nowrap; border-radius:24px!important; min-height:44px; padding:8px 18px!important; font-size:14px; }
+#accountDialog { width:min(460px,calc(100vw - 32px)); max-height:85vh; overflow:auto; border:1px solid #b383c5; border-radius:20px; background:#261b37; color:#fff0dc; padding:0; }
+#accountDialog::backdrop { background:#080514aa; }
+.account-dialog-body { padding:28px; position:relative; }
+.account-dialog-body h2 { margin:8px 34px 16px 0; }
+.account-dialog-body p { line-height:1.6; color:#d6c2df; font-size:15px; }
+.account-dialog-body .account-close { position:absolute; top:10px; right:12px; min-width:44px; min-height:44px; }
+#accountLogin { display:grid; gap:12px; }
+#accountLogin input { width:100%; box-sizing:border-box; min-height:44px; }
+#accountSignedIn { display:flex; flex-direction:column; gap:12px; }
+#accountAddress { overflow-wrap:anywhere; }
+#accountDialog [hidden] { display:none!important; }
+#accountStatus { margin-bottom:0; min-height:1.6em; }
+@media(max-width:650px) { html body .topbar .account-entry { padding-inline:12px!important; } }
+@media(max-width:1100px) {
+ html body .topbar:has(.account-entry) { height:auto; min-height:84px; flex-wrap:wrap; gap:10px; padding-block:10px; }
+ html body .topbar .brand-group { order:1; }
+ html body .topbar .account-entry { order:2; }
+ html body .topbar .topnav { order:3; flex:1 0 100%; max-width:none; }
+}
+
+/* Keep email text readable against its light input background. */
+html body #accountDialog #accountEmail { background:#fff; color:#261b37; -webkit-text-fill-color:#261b37; caret-color:#261b37; color-scheme:light; }
+html body #accountDialog #accountEmail::placeholder { color:#706579; -webkit-text-fill-color:#706579; opacity:1; }
