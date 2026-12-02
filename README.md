@@ -231,7 +231,7 @@ Music, adopted pets, and custom pet details are stored in this browser only. **S
 
 
 
-### 角色素材整理与 AI 声音采样可行性验证 —— Tao Xinyan
+### 角色素材整理与 AI 声音采样可行性验证 
 
 #### 1. 角色素材来源与素材包整理
 
