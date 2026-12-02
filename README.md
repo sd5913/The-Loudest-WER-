@@ -200,6 +200,7 @@ Music, adopted pets, and custom pet details are stored in this browser only. **S
 
 登记角色素材来源角色素材包+简短可行性结论：实际试了什么、结果如何、建议保留还是移除该功能。
 
+<<<<<<< Tao-Xinyan
 
 
 ### 角色素材整理与 AI 声音采样可行性验证 —— Tao Xinyan
