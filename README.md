@@ -326,16 +326,15 @@ We conducted playtests with real users to identify usability issues and improve 
 - **Excited：** 兴奋、演奏状态
 
 素材记录：
-- **素材来源：** 项目成员提供的透明背景 ProRes MOV 动画。
-- **提供者及日期：** Lily，2026-11-28。
+- **素材来源：** 由项目成员 Tao Xinyan 使用 AI 工具生成，专门用于本项目。
+- **生成内容：** 五种宠物角色的 Gentle、Normal、Excited 三种状态，共 15 组动态视频。
 - **原始格式：** ProRes MOV。
 - **网页使用格式：** Lossless RGBA WebP 帧图。
 - **转换参数：** 12 fps、256 × 256、8 列帧图，保留透明通道。
 - **素材目录：** `assets/pets/moods/`
-- **授权情况：** 当前记录为项目成员提供；原始素材是否为原创、是否含第三方素材及其再分发/商用许可，仍需确认。
-- **原始素材链接：** [待补充]
+- **授权说明：** 属于本项目使用的 AI 生成素材；使用、修改及再分发应遵守所使用 AI 平台的服务条款。若生成过程中使用第三方参考图或素材，应另行记录其来源及许可。
 
-详细提供者及素材说明见 [宠物动画来源记录](assets/pets/moods/CREDITS.txt)。
+详细动画文件及转换信息见 [宠物动画来源记录](assets/pets/moods/CREDITS.txt)。
 
 ### 1.3 宠物声音素材
 
@@ -389,7 +388,7 @@ We conducted playtests with real users to identify usability issues and improve 
 | 素材名称 | 作者 / 提供者 | 原始来源链接 | 授权协议 | 使用范围 / 状态 |
 |---|---|---|---|---|
 | 宠物角色 PNG | [待补充] | [待补充] | [待确认] | [待确认] |
-| 15 组宠物 MOV 动画 | Lily（提供者） | [待补充原始来源] | [待确认] | 项目使用；再分发/商用待确认 |
+| 15 组宠物 MOV 动画 | Tao Xinyan（AI 生成） | AI 工具生成 | 遵守所用平台服务条款 | 项目专用 AI 生成素材；第三方参考素材另行核查 |
 | Hamster 声音 | [待补充] | [待补充] | [待确认] | [待确认] |
 | Sea Otter 声音 | 项目成员提供 | [待补充] | [待确认] | [待确认] |
 
@@ -423,11 +422,11 @@ We conducted playtests with real users to identify usability issues and improve 
 
 ### 4.1 查看或替换宠物图片
 
-1. 在 GitHub 打开项目，并切换到 `Tao-Xinyan` 分支。
-2. 进入 `assets/pets/`，找到需要替换的宠物图片。
+1. 在 GitHub 打开项目仓库，进入 `assets/pets/` 目录。
+2. 找到需要替换的宠物图片。
 3. 上传新图片，尽量保留原文件名、透明背景、画布比例和主体位置。
 4. 本地或网页刷新后检查显示效果。
-5. 确认无误后，在自己的开发分支提交修改。
+5. 确认无误后，将修改提交到当前使用的开发分支；完成检查后，再通过 Pull Request 合并到项目主分支。
 
 ### 4.2 添加或替换宠物动画
 
