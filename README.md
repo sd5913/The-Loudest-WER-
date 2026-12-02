@@ -304,7 +304,6 @@ We conducted playtests with real users to identify usability issues and improve 
 项目包含像素风格宠物角色及其透明背景图片，均为使用 AI 工具生成并用于本项目的视觉素材。
 
 - **素材来源：** AI 生成，专门用于本项目。
-- **生成者：** Tao Xinyan。
 - **原始素材链接：** 无单独的外部素材链接（由项目成员使用 AI 工具生成）。
 - **素材目录：** `assets/pets/`
 - **格式：** PNG / 透明背景。
