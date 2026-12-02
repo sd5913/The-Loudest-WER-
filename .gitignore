@@ -1,0 +1,11 @@
+
+.env
+.env.*
+!.env.example
+__pycache__/
+*.before-elevenlabs
+/node_modules/
+/.worker-assets/
+/.wrangler/
+.dev.vars
+.dev.vars.*

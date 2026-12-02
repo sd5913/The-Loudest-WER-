@@ -1,0 +1,10 @@
+.studio-pet-library { margin: 16px 0; padding: 16px 0; border-bottom: 1px solid #785688; }
+.pet-library-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pet-library-heading a { color: #ffd995; font-size: 14px; }
+.studio-pet-library > p { font-size: 14px; color: #d7c3e3; margin: 8px 0 12px; }
+.pet-library-list { display: flex; flex-wrap: wrap; gap: 10px; }
+html body .pet-library-list .library-thumbnail { display: grid; justify-items: center; gap: 4px; min-width: 100px; max-width: 160px; padding: 10px; border: 1px solid #956e9b; border-radius: 12px; background: #382344; color: #fff0d6; font-size: 14px; box-shadow: none; }
+.library-thumbnail img { width: 48px; height: 48px; object-fit: contain; image-rendering: pixelated; }
+.library-thumbnail small { font-size: 12px; }
+html body .library-thumbnail[aria-pressed=true] { border-color: #ffda92; background: #714284; }
+.library-thumbnail:disabled { opacity: .55; cursor: default; }
