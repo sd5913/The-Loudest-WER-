@@ -1,0 +1,8 @@
+Pet expression actions — supplied by Lily for The Loudest WER!, 28 November 2026.
+15 user-supplied transparent ProRes MOV clips: graycat, dachshund, samoyed,
+hamster, seaotter; gentle / normal / exciting. Original graycat normal filename
+was graycat-nomal.mov. Sea otter asset prefix is normalized to sea-otter.
+WebP frame sheets preserve the full action at 12 fps, 256 × 256 per frame,
+8 columns, lossless RGBA. Frame counts are in manifest.json. No clip audio
+is used: music continues to come from the existing Studio audio renderer.
+These are project-provided assets; this note does not assign a third-party licence.

@@ -1,0 +1,9 @@
+.pet-cloud { padding:24px; margin:24px 0; border-radius:18px; }
+.pet-cloud h2 { margin-top:0; }
+.pet-cloud p { color:#d6c2df; line-height:1.6; }
+#cloudLogin { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+#cloudLogin input { flex:1 1 220px; min-width:0; }
+#cloudActions:not([hidden]) { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+#cloudAccount { flex-basis:100%; overflow-wrap:anywhere; }
+.pet-cloud [hidden] { display:none!important; }
+#cloudStatus { min-height:1.6em; }
