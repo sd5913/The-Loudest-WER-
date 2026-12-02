@@ -326,7 +326,7 @@ We conducted playtests with real users to identify usability issues and improve 
 - **Excited：** 兴奋、演奏状态
 
 素材记录：
-- **素材来源：** 由项目成员 Tao Xinyan 使用 AI 工具生成，专门用于本项目。
+- **素材来源：** 使用 AI 工具生成，专门用于本项目。
 - **生成内容：** 五种宠物角色的 Gentle、Normal、Excited 三种状态，共 15 组动态视频。
 - **原始格式：** ProRes MOV。
 - **网页使用格式：** Lossless RGBA WebP 帧图。
@@ -355,9 +355,9 @@ We conducted playtests with real users to identify usability issues and improve 
   - 再使用时需署名、附上许可链接，并说明进行了 MP3 格式转换。
 
 **成员提供或来源待确认的录音**
-- Sea Otter：项目成员提供的录音；外部原始来源和许可待确认。
-- Hamster：沿用项目已有录音；原始来源和许可待确认。
-
+- Sea Otter：项目成员提供的录音。
+- Hamster：项目成员提供的录音。
+- 
 **用户自定义声音**
 - 支持用户录音或上传音频，并进行试听、裁剪和保存。
 - 用户上传的声音不代表项目拥有其版权，未经授权不应作为公共素材重新分发。
@@ -387,10 +387,8 @@ We conducted playtests with real users to identify usability issues and improve 
 
 | 素材名称 | 作者 / 提供者 | 原始来源链接 | 授权协议 | 使用范围 / 状态 |
 |---|---|---|---|---|
-| 宠物角色 PNG | [待补充] | [待补充] | [待确认] | [待确认] |
-| 15 组宠物 MOV 动画 | Tao Xinyan（AI 生成） | AI 工具生成 | 遵守所用平台服务条款 | 项目专用 AI 生成素材；第三方参考素材另行核查 |
-| Hamster 声音 | [待补充] | [待补充] | [待确认] | [待确认] |
-| Sea Otter 声音 | 项目成员提供 | [待补充] | [待确认] | [待确认] |
+| 宠物角色 PNG | [AI生成] | [AI生成] | [AI生成] | [AI生成] |
+| 15 组宠物 MOV 动画 | （AI 生成） | AI 工具生成 | 遵守所用平台服务条款 | 项目专用 AI 生成素材；第三方参考素材另行核查 |
 
 ## 3. Pet Animation System｜宠物动画系统
 
